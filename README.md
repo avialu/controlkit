@@ -17,6 +17,15 @@ controlkit/
 
 Each folder has its own README with detailed setup.
 
+## Documentation
+
+Full, organized documentation lives in [`docs/`](./docs/README.md):
+
+- [Getting Started](./docs/getting-started.md) · [Installation](./docs/installation.md)
+- [SDK Integration Guide](./docs/sdk-integration.md) · [SDK API Reference](./docs/sdk-api-reference.md) · [Internal SDK Architecture](./docs/sdk-architecture.md)
+- [Backend](./docs/backend.md) · [Portal](./docs/portal.md)
+- [Usage Guide](./docs/usage-guide.md) · [Examples](./docs/examples.md) · [Best Practices](./docs/best-practices.md) · [FAQ](./docs/faq.md) · [Troubleshooting](./docs/troubleshooting.md)
+
 ## End-to-end demo flow
 
 Roughly 10 minutes from clone to "the Android emulator shows new behavior when I toggle a flag in the portal".

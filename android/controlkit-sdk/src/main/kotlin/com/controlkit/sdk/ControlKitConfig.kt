@@ -12,10 +12,12 @@ package com.controlkit.sdk
  *       apiKey = BuildConfig.CONTROLKIT_API_KEY,
  *       environment = "production",
  *       baseUrl = BuildConfig.CONTROLKIT_BASE_URL,
- *       defaults = mapOf(
- *           "welcome_text" to "Hello",
- *           "max_items"    to 10,
- *           "show_banner"  to false,
+ *       defaults = ControlKitDefaults(
+ *           features = mapOf("show_banner" to false),
+ *           config   = mapOf(
+ *               "welcome_text" to "Hello",
+ *               "max_items"    to 10,
+ *           ),
  *       ),
  *   )
  */

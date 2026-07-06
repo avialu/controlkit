@@ -7,6 +7,9 @@ It exposes two surface areas:
 - `GET /sdk/config` – called by the Android SDK. One request, one bundled JSON document. Serves the **latest published** snapshot for the key's environment (see [Release workflow](#release-workflow)).
 - `/portal/*` – CRUD + release endpoints used by the React developer portal.
 
+> For the complete endpoint reference, database schema (with ER diagram), auth, versioning, and
+> design rationale, see [`docs/backend.md`](../docs/backend.md). This README is a quick‑start.
+
 ## Folder structure
 
 ```text

@@ -2,6 +2,9 @@
 
 React + Vite + TypeScript dashboard for managing projects, API keys, feature flags, remote config values, releases, and audit logs.
 
+> For a screen‑by‑screen guide and the developer workflow, see [`docs/portal.md`](../docs/portal.md).
+> This README is a quick‑start.
+
 ## Run it
 
 ```bash

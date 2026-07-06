@@ -5,6 +5,11 @@ Two Gradle modules in one project:
 - `controlkit-sdk/` – the **Kotlin Android library** apps integrate against.
 - `demo-app/`      – a **Jetpack Compose** demo that exercises every public SDK API.
 
+> Integrating the SDK into your own app? See the
+> [SDK Integration Guide](../docs/sdk-integration.md), the
+> [SDK API Reference](../docs/sdk-api-reference.md), and the
+> [Internal SDK Architecture](../docs/sdk-architecture.md). This README focuses on the demo.
+
 ## Open & run
 
 1. Start the backend and seed it (see `controlkit/backend/README.md`). Grab the `production` API key printed by `npm run seed`.
