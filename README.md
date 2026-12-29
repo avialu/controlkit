@@ -1,8 +1,14 @@
-# ControlKit SDK
+# ControlKit
 
-> Remote Feature Management & Configuration Platform — course MVP.
+> Remote feature flags and configuration for Android apps: a Kotlin SDK, a Node.js API and a React portal.
 
 ControlKit lets an Android app change behavior **without shipping a new release**. The app integrates the SDK, the SDK fetches one JSON document from the backend, and developers manage that document through a web portal.
+
+| Edit flags as a draft, then publish | Every release can be promoted or rolled back |
+|---|---|
+| ![Feature flags page with four switches and a bar that says two changes are not published yet](docs/screenshots/flags.png) | ![Versions page listing three releases, each with its note, user and time](docs/screenshots/versions.png) |
+
+**Built with:** Kotlin, Jetpack Compose and WorkManager · Node.js, Express and PostgreSQL · React, TypeScript and Vite
 
 ## What's in this repo
 
@@ -29,6 +35,8 @@ Full, organized documentation lives in [`docs/`](./docs/README.md):
 ## End-to-end demo flow
 
 Roughly 10 minutes from clone to "the Android emulator shows new behavior when I toggle a flag in the portal".
+
+The `make` shortcuts for starting and stopping everything are written for macOS with Homebrew's `postgresql@14`. On another system, run Postgres yourself and use `make backend` and `make portal`.
 
 ### Daily startup (after the one-time setup below)
 
@@ -92,6 +100,18 @@ Other useful targets: `make help`, `make migrate`, `make seed`, `make reset`, `m
    - Open the demo's **Debug** screen to see the live JSON.
    - Open **Audit Logs** in the portal — every change (including each publish) is recorded with the user name and a diff.
 
+## Tests
+
+The API tests run against a real Postgres database and cover API keys, drafts, publishing, rollback, promotion and the audit log:
+
+```bash
+createdb controlkit_test
+cd backend
+TEST_DATABASE_URL=postgres://localhost:5432/controlkit_test npm test
+```
+
+GitHub runs them, and builds the portal, on every pull request.
+
 ## Design notes
 
 - **One bundled SDK endpoint.** The SDK calls `GET /sdk/config` once and gets a full document: `{ version, environment, features, config }`. No per-flag round trips. This is the single most important backend design decision in the project.
@@ -102,7 +122,7 @@ Other useful targets: `make help`, `make migrate`, `make seed`, `make reset`, `m
 - **Two-layer background refresh.** The SDK runs an in-process coroutine timer (configurable; the default is 15 min, and the demo overrides it to 5 s for snappy foreground updates), and on top of that schedules a WorkManager `PeriodicWorkRequest` (default 30 min) that survives the app process being killed. The worker reads persisted init params from SharedPreferences and writes a fresh cache so the next launch sees recent data immediately. WorkManager's 15-minute minimum is respected; the in-process timer covers anything faster.
 - **No premature auth.** Portal endpoints are unauthenticated and the portal passes a `userName` field with every write so audit logs are still meaningful. A real auth layer is a clean follow-up.
 
-## MVP scope — explicitly out of scope
+## Out of scope
 
 - A/B testing & percentage rollouts
 - Billing
@@ -112,3 +132,7 @@ Other useful targets: `make help`, `make migrate`, `make seed`, `make reset`, `m
 - Production auth (JWT, sessions, OAuth)
 
 These can sit on top of the same data model without restructuring it.
+
+## License
+
+[MIT](LICENSE)
